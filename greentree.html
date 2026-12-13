@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Алла, С Новым годом! 🎄</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg1: #0b1026;
+    --bg2: #16224d;
+    --gold: #ffd76a;
+    --card: rgba(255, 255, 255, 0.08);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, var(--bg1), var(--bg2) 70%, #0b1026);
+    color: #fff;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    text-align: center;
+    padding: 0.6rem 3.5rem 0.2rem;
+    position: relative;
+    z-index: 3;
+  }
+  header h1 {
+    font-size: clamp(1.15rem, 5.2vw, 1.7rem);
+    font-weight: 800;
+    text-shadow: 0 2px 14px rgba(255, 215, 106, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header h1 .name { color: var(--gold); }
+  #progress {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #cdd6ff;
+    background: var(--card);
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* ---------- corner buttons ---------- */
+  .corner {
+    position: fixed;
+    top: 0.5rem;
+    z-index: 5;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .corner.left { left: 0.5rem; }
+  .corner.right { right: 0.5rem; }
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    touch-action: manipulation;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  #fw-btn { display: none; }
+  #fw-btn.show { display: block; animation: pop-in 0.4s ease; }
+  @keyframes pop-in {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  /* ---------- stage ---------- */
+  #stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #tree-svg {
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 400 / 560;
+  }
+  #fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ---------- finale plaque ---------- */
+  #finale {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    transform: translateX(-50%) scale(0);
+    z-index: 4;
+    background: rgba(20, 12, 4, 0.88);
+    border: 2px solid var(--gold);
+    color: #fff;
+    padding: 0.7rem 1.1rem;
+    border-radius: 16px;
+    font-size: clamp(0.9rem, 4.4vw, 1.1rem);
+    font-weight: 700;
+    text-align: center;
+    max-width: 92%;
+    box-shadow: 0 0 30px rgba(255, 215, 106, 0.5);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  #finale.show { transform: translateX(-50%) scale(1); }
+  #finale .name { color: var(--gold); }
+
+  /* ---------- footer hint ---------- */
+  footer {
+    z-index: 3;
+    text-align: center;
+    padding: 0.45rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    font-size: clamp(0.8rem, 3.8vw, 0.95rem);
+    color: #dfe4ff;
+    min-height: 2.4em;
+  }
+  #hint { text-wrap: balance; }
+
+  /* ---------- toys ---------- */
+  .toy { cursor: pointer; outline: none; touch-action: manipulation; }
+  .toy .hit { fill: transparent; }
+  .toy:focus-visible .hit { fill: rgba(255, 255, 255, 0.12); }
+  .toy .sway { transform-box: fill-box; transform-origin: 50% 0%; }
+  .toy.wobble .sway { animation: wobble 0.55s ease; }
+  @keyframes wobble {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(14deg); }
+    55% { transform: rotate(-11deg); }
+    80% { transform: rotate(6deg); }
+    100% { transform: rotate(0); }
+  }
+  .toy.secretering .bulb { filter: drop-shadow(0 0 10px #fff); }
+  .toy.secret .prog {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #fff;
+    text-anchor: middle;
+    opacity: 0;
+    transition: opacity 0.3s;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.7);
+    stroke-width: 3px;
+  }
+  .toy.secret.touched .prog { opacity: 1; }
+  .toy.secret.done .prog { opacity: 1; fill: var(--gold); }
+  .toy.secret.done .bulb { filter: drop-shadow(0 0 12px var(--gold)); }
+
+  /* star */
+  #toy-star .bulb { filter: drop-shadow(0 0 6px rgba(255, 215, 106, 0.6)); }
+  #toy-star.done .bulb { filter: drop-shadow(0 0 18px var(--gold)); }
+
+  /* bunny ears peeking from behind balls */
+  .ears { animation: ear-wiggle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes ear-wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  /* garland lights (hidden until star secret) */
+  .glight { opacity: 0.12; transition: opacity 0.6s; }
+  body.garland-on .glight { opacity: 1; animation: glow-blink 1.2s ease-in-out infinite; }
+  body.garland-on .glight:nth-child(odd) { animation-delay: 0.3s; }
+  body.garland-on .glight:nth-child(3n) { animation-delay: 0.6s; }
+  body.garland-on .glight:nth-child(4n) { animation-delay: 0.9s; }
+  @keyframes glow-blink {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.7); }
+  }
+
+  /* candles under the tree */
+  #candles { opacity: 0; transition: opacity 0.8s; }
+  body.candles-on #candles { opacity: 1; }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 0.5s ease-in-out infinite alternate; }
+  .flame:nth-child(odd) { animation-delay: 0.15s; }
+  @keyframes flick {
+    from { transform: scaleY(1) scaleX(1); opacity: 1; }
+    to { transform: scaleY(1.18) scaleX(0.92); opacity: 0.85; }
+  }
+
+  /* moon + stars */
+  #moon { opacity: 0.35; transition: opacity 0.8s; }
+  #sky-stars { opacity: 0.18; transition: opacity 0.8s; }
+  body.sky-on #moon { opacity: 1; filter: drop-shadow(0 0 16px #fef3c7); }
+  body.sky-on #sky-stars { opacity: 1; }
+
+  /* bunnies under the tree */
+  .bunny { opacity: 0; transform: translateY(30px) scale(0.6); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
+  .bunny.out { opacity: 1; transform: translateY(0) scale(1); }
+  .bunny.wave .bunny-arm { animation: wave 0.5s ease 2; transform-box: fill-box; transform-origin: 0% 100%; }
+  @keyframes wave {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(-35deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toy.wobble .sway, .ears, .flame, body.garland-on .glight { animation: none; }
+    .bunny { transition: opacity 0.2s; }
+  }
+</style>
+</head>
+<body>
+
+<div class="corner left">
+  <button id="sound-btn" class="icon-btn" aria-label="Включить звук">🔇</button>
+</div>
+<div class="corner right">
+  <button id="fw-btn" class="icon-btn" aria-label="Запустить салют">🎆</button>
+</div>
+
+<header>
+  <h1><span class="name" id="title-name">Алла</span>, С Новым годом! 🎄</h1>
+  <div id="progress" role="status" aria-live="polite">секретов 0/5 · зайцев 0/3</div>
+</header>
+
+<div id="stage">
+  <svg id="tree-svg" viewBox="0 0 400 560" role="img" aria-label="Новогодняя ёлка с игрушками. Нажимайте на игрушки!">
+    <defs>
+      <linearGradient id="fir" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f7d4f" />
+        <stop offset="1" stop-color="#17452c" />
+      </linearGradient>
+      <linearGradient id="fir-dark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#276b43" />
+        <stop offset="1" stop-color="#123824" />
+      </linearGradient>
+      <radialGradient id="ball-shine" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.9" />
+        <stop offset="0.4" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- sky: moon + stars -->
+    <g id="sky-stars" fill="#fff">
+      <circle cx="40" cy="50" r="1.8" />
+      <circle cx="90" cy="30" r="1.3" />
+      <circle cx="140" cy="70" r="1.6" />
+      <circle cx="260" cy="36" r="1.5" />
+      <circle cx="310" cy="80" r="1.8" />
+      <circle cx="355" cy="45" r="1.4" />
+      <circle cx="330" cy="140" r="1.3" />
+      <circle cx="60" cy="130" r="1.4" />
+      <circle cx="30" cy="220" r="1.3" />
+      <circle cx="370" cy="210" r="1.5" />
+    </g>
+    <g id="moon" transform="translate(335,95)">
+      <circle r="22" fill="#fef3c7" />
+      <circle cx="-7" cy="-4" r="4.5" fill="#e8d9a0" />
+      <circle cx="6" cy="6" r="3" fill="#e8d9a0" />
+    </g>
+
+    <!-- snow ground -->
+    <ellipse cx="200" cy="525" rx="190" ry="30" fill="#e9eefc" opacity="0.92" />
+    <ellipse cx="200" cy="518" rx="150" ry="20" fill="#ffffff" opacity="0.9" />
+
+    <!-- trunk + gifts -->
+    <rect x="186" y="455" width="28" height="55" rx="6" fill="#6b4226" />
+    <g transform="translate(120,485)">
+      <rect x="-22" y="-18" width="44" height="34" rx="4" fill="#c0392b" />
+      <rect x="-4" y="-18" width="8" height="34" fill="#ffd76a" />
+    </g>
+    <g transform="translate(282,488)">
+      <rect x="-20" y="-16" width="40" height="30" rx="4" fill="#2471a3" />
+      <rect x="-4" y="-16" width="8" height="30" fill="#ffd76a" />
+    </g>
+
+    <!-- fir tiers -->
+    <path d="M200 60 L120 200 Q200 175 280 200 Z" fill="url(#fir)" />
+    <path d="M200 150 L95 320 Q200 290 305 320 Z" fill="url(#fir-dark)" />
+    <path d="M200 250 L65 470 Q200 435 335 470 Z" fill="url(#fir)" />
+    <!-- snowy edges -->
+    <path d="M120 200 Q200 175 280 200 Q200 192 120 200" stroke="#fff" stroke-width="5" fill="none" opacity="0.85" stroke-linecap="round" />
+    <path d="M95 320 Q200 290 305 320 Q200 308 95 320" stroke="#fff" stroke-width="6" fill="none" opacity="0.85" stroke-linecap="round" />
+    <path d="M65 470 Q200 435 335 470 Q200 455 65 470" stroke="#fff" stroke-width="7" fill="none" opacity="0.9" stroke-linecap="round" />
+
+    <!-- garland lights (appear after star secret) -->
+    <g id="garland">
+      <circle class="glight" cx="165" cy="150" r="5" fill="#ff5b5b" />
+      <circle class="glight" cx="200" cy="162" r="5" fill="#ffd76a" />
+      <circle class="glight" cx="235" cy="150" r="5" fill="#5bc8ff" />
+      <circle class="glight" cx="150" cy="250" r="5" fill="#5bc8ff" />
+      <circle class="glight" cx="185" cy="262" r="5" fill="#ff5b5b" />
+      <circle class="glight" cx="220" cy="262" r="5" fill="#ffd76a" />
+      <circle class="glight" cx="255" cy="250" r="5" fill="#7dff8a" />
+      <circle class="glight" cx="125" cy="370" r="5" fill="#ffd76a" />
+      <circle class="glight" cx="165" cy="384" r="5" fill="#7dff8a" />
+      <circle class="glight" cx="205" cy="390" r="5" fill="#ff5b5b" />
+      <circle class="glight" cx="245" cy="384" r="5" fill="#5bc8ff" />
+      <circle class="glight" cx="285" cy="370" r="5" fill="#ffd76a" />
+    </g>
+
+    <!-- candles under the tree (appear after candle-ball secret) -->
+    <g id="candles" transform="translate(200,492)">
+      <g transform="translate(-30,0)">
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#f5f0e1" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+      <g transform="translate(0,-6)">
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#e8dcc3" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+      <g transform="translate(30,0)">
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#f5f0e1" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+    </g>
+
+    <!-- ================= TOYS ================= -->
+    <!-- SECRET: star (5 clicks -> garland) -->
+    <g class="toy secret" id="toy-star" data-secret="star" data-need="5"
+       transform="translate(200,42)" tabindex="0" role="button" aria-label="Звезда на макушке. Секретная игрушка.">
+      <circle class="hit" r="32" />
+      <g class="sway">
+        <polygon class="bulb" points="0,-24 7,-7 24,-7 10,4 14,21 0,10 -14,21 -10,4 -24,-7 -7,-7"
+                 fill="#ffd76a" stroke="#b8860b" stroke-width="2" stroke-linejoin="round" />
+        <text class="prog" y="40">0/5</text>
+      </g>
+    </g>
+
+    <!-- plain balls, tier 1 -->
+    <g class="toy" data-id="p1" transform="translate(168,140)" tabindex="0" role="button" aria-label="Красный шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#e74c3c" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p2" transform="translate(234,148)" tabindex="0" role="button" aria-label="Синий шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#3498db" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+
+    <!-- SECRET: snowflake (3 clicks -> heavy snow) -->
+    <g class="toy secret" id="toy-snow" data-secret="snow" data-need="3"
+       transform="translate(200,196)" tabindex="0" role="button" aria-label="Снежинка. Секретная игрушка.">
+      <circle class="hit" r="30" /><g class="sway">
+        <line x1="0" y1="-28" x2="0" y2="-15" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="15" fill="#aed6f1" stroke="#fff" stroke-width="2" />
+        <text y="7" text-anchor="middle" font-size="18">❄</text>
+        <text class="prog" y="34">0/3</text></g>
+    </g>
+
+    <!-- tier 2: plain + bunny balls -->
+    <g class="toy" data-id="p3" transform="translate(142,248)" tabindex="0" role="button" aria-label="Золотой шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#f1c40f" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <!-- BUNNY ball 1 -->
+    <g class="toy bunny-ball" data-bunny="b1" transform="translate(200,246)" tabindex="0" role="button" aria-label="Шарик с заячьими ушками">
+      <circle class="hit" r="30" /><g class="sway">
+        <g class="ears" fill="#f2ede4" stroke="#b9ac9c" stroke-width="1.5">
+          <ellipse cx="-8" cy="-24" rx="6" ry="14" />
+          <ellipse cx="8" cy="-24" rx="6" ry="14" />
+          <ellipse cx="-8" cy="-24" rx="2.5" ry="9" fill="#f5b7c8" stroke="none" />
+          <ellipse cx="8" cy="-24" rx="2.5" ry="9" fill="#f5b7c8" stroke="none" />
+        </g>
+        <line x1="0" y1="-30" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="15" fill="#9b59b6" /><circle r="15" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p4" transform="translate(258,248)" tabindex="0" role="button" aria-label="Зелёный шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#2ecc71" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p5" transform="translate(172,300)" tabindex="0" role="button" aria-label="Розовый шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#fd79a8" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p6" transform="translate(230,300)" tabindex="0" role="button" aria-label="Оранжевый шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#e67e22" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+
+    <!-- tier 3 -->
+    <!-- BUNNY ball 2 -->
+    <g class="toy bunny-ball" data-bunny="b2" transform="translate(112,372)" tabindex="0" role="button" aria-label="Шарик с заячьими ушками">
+      <circle class="hit" r="30" /><g class="sway">
+        <g class="ears" fill="#f2ede4" stroke="#b9ac9c" stroke-width="1.5">
+          <ellipse cx="-8" cy="-24" rx="6" ry="14" />
+          <ellipse cx="8" cy="-24" rx="6" ry="14" />
+          <ellipse cx="-8" cy="-24" rx="2.5" ry="9" fill="#f5b7c8" stroke="none" />
+          <ellipse cx="8" cy="-24" rx="2.5" ry="9" fill="#f5b7c8" stroke="none" />
+        </g>
+        <line x1="0" y1="-30" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="15" fill="#e74c3c" /><circle r="15" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <!-- SECRET: candle-ball (3 clicks -> candles) -->
+    <g class="toy secret" id="toy-candle" data-secret="candles" data-need="3"
+       transform="translate(162,382)" tabindex="0" role="button" aria-label="Шарик со свечой. Секретная игрушка.">
+      <circle class="hit" r="30" /><g class="sway">
+        <line x1="0" y1="-28" x2="0" y2="-15" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="15" fill="#f39c12" stroke="#fff" stroke-width="2" />
+        <text y="8" text-anchor="middle" font-size="17">🕯</text>
+        <text class="prog" y="34">0/3</text></g>
+    </g>
+    <!-- SECRET: moon-ball (5 clicks -> bright sky) -->
+    <g class="toy secret" id="toy-moon" data-secret="sky" data-need="5"
+       transform="translate(212,392)" tabindex="0" role="button" aria-label="Лунный шар. Секретная игрушка.">
+      <circle class="hit" r="30" /><g class="sway">
+        <line x1="0" y1="-28" x2="0" y2="-15" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="15" fill="#5d6d7e" stroke="#fef9e7" stroke-width="2" />
+        <text y="7" text-anchor="middle" font-size="16">🌙</text>
+        <text class="prog" y="34">0/5</text></g>
+    </g>
+    <g class="toy" data-id="p7" transform="translate(262,382)" tabindex="0" role="button" aria-label="Бирюзовый шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#1abc9c" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <!-- BUNNY ball 3 -->
+    <g class="toy bunny-ball" data-bunny="b3" transform="translate(296,366)" tabindex="0" role="button" aria-label="Шарик с заячьими ушками">
+      <circle class="hit" r="30" /><g class="sway">
+        <g class="ears" fill="#f2ede4" stroke="#b9ac9c" stroke-width="1.5">
+          <ellipse cx="-8" cy="-24" rx="6" ry="14" />
+          <ellipse cx="8" cy="-24" rx="6" ry="14" />
+          <ellipse cx="-8" cy="-24" rx="2.5" ry="9" fill="#f5b7c8" stroke="none" />
+          <ellipse cx="8" cy="-24" rx="2.5" ry="9" fill="#f5b7c8" stroke="none" />
+        </g>
+        <line x1="0" y1="-30" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="15" fill="#3498db" /><circle r="15" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p8" transform="translate(140,432)" tabindex="0" role="button" aria-label="Фиолетовый шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#8e44ad" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p9" transform="translate(262,436)" tabindex="0" role="button" aria-label="Серебряный шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#bdc3c7" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+
+    <!-- ================= BUNNIES ================= -->
+    <g id="bunnies" font-family="inherit">
+      <g class="bunny" id="bun-b1" data-bunny="b1" transform="translate(150,505)" tabindex="0" role="button" aria-label="Зайчик. Нажмите, чтобы он спрятался.">
+        <ellipse cx="0" cy="0" rx="17" ry="12" fill="#f2ede4" />
+        <circle cx="0" cy="-14" r="11" fill="#f7f3ea" />
+        <ellipse cx="-6" cy="-30" rx="4" ry="11" fill="#f7f3ea" stroke="#b9ac9c" />
+        <ellipse cx="6" cy="-30" rx="4" ry="11" fill="#f7f3ea" stroke="#b9ac9c" />
+        <circle cx="-4" cy="-15" r="1.6" fill="#222" /><circle cx="4" cy="-15" r="1.6" fill="#222" />
+        <ellipse class="bunny-arm" cx="12" cy="-4" rx="3" ry="6" fill="#e7dfd2" />
+      </g>
+      <g class="bunny" id="bun-b2" data-bunny="b2" transform="translate(200,510)" tabindex="0" role="button" aria-label="Зайчик. Нажмите, чтобы он спрятался.">
+        <ellipse cx="0" cy="0" rx="17" ry="12" fill="#e9e2d5" />
+        <circle cx="0" cy="-14" r="11" fill="#f2ede4" />
+        <ellipse cx="-11" cy="-26" rx="4" ry="11" fill="#f2ede4" stroke="#b9ac9c" transform="rotate(-18 -11 -26)" />
+        <ellipse cx="6" cy="-30" rx="4" ry="11" fill="#f2ede4" stroke="#b9ac9c" />
+        <circle cx="-4" cy="-15" r="1.6" fill="#222" /><circle cx="4" cy="-15" r="1.6" fill="#222" />
+        <ellipse class="bunny-arm" cx="12" cy="-4" rx="3" ry="6" fill="#ddd5c4" />
+      </g>
+      <g class="bunny" id="bun-b3" data-bunny="b3" transform="translate(250,505)" tabindex="0" role="button" aria-label="Зайчик. Нажмите, чтобы он спрятался.">
+        <ellipse cx="0" cy="0" rx="17" ry="12" fill="#f7f3ea" />
+        <circle cx="0" cy="-14" r="11" fill="#faf7f0" />
+        <ellipse cx="-6" cy="-30" rx="4" ry="11" fill="#faf7f0" stroke="#b9ac9c" />
+        <ellipse cx="11" cy="-26" rx="4" ry="11" fill="#faf7f0" stroke="#b9ac9c" transform="rotate(18 11 -26)" />
+        <circle cx="-4" cy="-15" r="1.6" fill="#222" /><circle cx="4" cy="-15" r="1.6" fill="#222" />
+        <ellipse class="bunny-arm" cx="12" cy="-4" rx="3" ry="6" fill="#e7dfd2" />
+      </g>
+    </g>
+  </svg>
+
+  <canvas id="fx"></canvas>
+
+  <div id="finale" role="status">✨ <span class="name" id="final-name">Алла</span>, все чудеса найдены! С Новым годом! ✨</div>
+</div>
+
+<footer>
+  <div id="hint" aria-live="polite">Жми на игрушки — в некоторых прячутся секреты 🎁</div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===== ИМЯ: поменяй здесь — подставится в заголовок и финал ===== */
+const NAME = "Алла";
+document.getElementById("title-name").textContent = NAME;
+document.getElementById("final-name").textContent = NAME;
+document.title = `${NAME}, С Новым годом! 🎄`;
+
+/* ===== звук (файлы лежат в sound/, по умолчанию выключен) ===== */
+let soundOn = false;
+const soundBtn = document.getElementById("sound-btn");
+function playSound(file) {
+  if (!soundOn) return;
+  try {
+    const a = new Audio(`sound/${file}.mp3`);
+    a.volume = 0.6;
+    a.play().catch(() => {});
+  } catch (e) { /* файла нет — молчим */ }
+}
+soundBtn.addEventListener("click", () => {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? "🔊" : "🔇";
+  soundBtn.setAttribute("aria-label", soundOn ? "Выключить звук" : "Включить звук");
+  if (soundOn) playSound("pop");
+});
+
+/* ===== состояние ===== */
+const clicks = {};          // id -> число кликов
+const unlocked = new Set(); // star | candles | snow | sky
+const bunniesOut = new Set();
+let bunnySecretDone = false;
+let lastFw = 0;
+const fwFiredFor = new Set();
+
+const progressEl = document.getElementById("progress");
+const hintEl = document.getElementById("hint");
+const finaleEl = document.getElementById("finale");
+const fwBtn = document.getElementById("fw-btn");
+
+const SECRET_TEXT = {
+  star: "⭐ Звезда зажгла гирлянду!",
+  candles: "🕯 Под ёлкой зажглись свечи!",
+  snow: "❄ Снегопад усилился!",
+  sky: "🌙 Луна и звёзды засияли!"
+};
+
+function secretsCount() {
+  return unlocked.size + (bunnySecretDone ? 1 : 0);
+}
+
+function renderProgress() {
+  progressEl.textContent = `секретов ${secretsCount()}/5 · зайцев ${bunniesOut.size}/3`;
+}
+
+function say(text) {
+  hintEl.textContent = text;
+}
+
+function wobble(el) {
+  el.classList.remove("wobble");
+  void el.getBoundingClientRect(); // перезапуск анимации
+  el.classList.add("wobble");
+}
+
+function activate(el) {
+  wobble(el);
+  playSound("pop");
+}
+
+/* ===== секреты-игрушки ===== */
+function touchSecret(el) {
+  const id = el.dataset.secret;
+  const need = Number(el.dataset.need);
+  if (unlocked.has(id)) {
+    activate(el);
+    say(SECRET_TEXT[id] + " (уже горит ✨)");
+    return;
+  }
+  clicks[id] = (clicks[id] || 0) + 1;
+  el.classList.add("touched", "secretering");
+  activate(el);
+  const left = need - clicks[id];
+  const prog = el.querySelector(".prog");
+  if (prog) prog.textContent = left > 0 ? `${clicks[id]}/${need}` : "✓";
+  if (left > 0) {
+    say(left === 1 ? "Ещё один клик… что-то вот-вот случится 👀" : `Тёплое свечение… осталось ${left} 👀`);
+    return;
+  }
+  unlocked.add(id);
+  el.classList.add("done");
+  el.classList.remove("secretering");
+  playSound("secret");
+  if (id === "star") document.body.classList.add("garland-on");
+  if (id === "candles") document.body.classList.add("candles-on");
+  if (id === "snow") snowHeavy = true;
+  if (id === "sky") document.body.classList.add("sky-on");
+  say(SECRET_TEXT[id]);
+  renderProgress();
+  maybeFireworks();
+  checkFinale();
+}
+
+/* ===== зайцы ===== */
+function touchBunnyBall(el) {
+  const id = el.dataset.bunny;
+  activate(el);
+  const bun = document.getElementById("bun-" + id);
+  if (!bunniesOut.has(id)) {
+    bunniesOut.add(id);
+    bun.classList.add("out");
+    playSound("bunny");
+    say(bunniesOut.size === 3
+      ? "🐰 Все три зайчика под ёлкой! Это пятый секрет!"
+      : `🐰 Зайчик выпрыгнул! Под ёлкой уже ${bunniesOut.size} из 3.`);
+    if (bunniesOut.size === 3 && !bunnySecretDone) {
+      bunnySecretDone = true;
+      playSound("secret");
+      say("🐰🐰🐰 Все зайцы в сборе — секрет разгадан!");
+    }
+  } else {
+    bun.classList.remove("wave");
+    void bun.getBoundingClientRect();
+    bun.classList.add("wave");
+    say("🐰 Зайчик машет лапкой! Нажми на него, чтобы он спрятался.");
+  }
+  renderProgress();
+  maybeFireworks();
+  checkFinale();
+}
+
+function touchBunny(el) {
+  const id = el.dataset.bunny;
+  if (!bunniesOut.has(id)) return;
+  bunniesOut.delete(id);
+  el.classList.remove("out");
+  playSound("pop");
+  say("Зайчик спрятался обратно в шарик 🐇");
+  renderProgress();
+}
+
+/* ===== привязка кликов + клавиатуры ===== */
+function onPress(el, fn) {
+  el.addEventListener("click", (e) => { e.stopPropagation(); fn(el); });
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(el); }
+  });
+}
+document.querySelectorAll(".toy.secret").forEach((el) => onPress(el, touchSecret));
+document.querySelectorAll(".toy.bunny-ball").forEach((el) => onPress(el, touchBunnyBall));
+document.querySelectorAll(".toy:not(.secret):not(.bunny-ball)").forEach((el) => onPress(el, (t) => {
+  activate(t);
+  say("Шарик звенит 🔔 Попробуй другие — секреты ближе, чем кажется!");
+}));
+document.querySelectorAll(".bunny").forEach((el) => onPress(el, touchBunny));
+
+/* ===== салют ===== */
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+let snow = [];
+let rockets = [];
+let snowHeavy = false;
+
+function resizeFx() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.floor(r.width * dpr));
+  canvas.height = Math.max(1, Math.floor(r.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeFx);
+
+function seedSnow() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  snow = Array.from({ length: 90 }, () => ({
+    x: Math.random() * r.width,
+    y: Math.random() * r.height,
+    r: 1 + Math.random() * 2.2,
+    s: 0.4 + Math.random() * 1.1,
+    o: 0.4 + Math.random() * 0.5
+  }));
+}
+
+function launchFireworks(n = 5) {
+  const r = canvas.parentElement.getBoundingClientRect();
+  const colors = ["#ffd76a", "#ff5b5b", "#5bc8ff", "#7dff8a", "#c39bff", "#ffffff"];
+  for (let i = 0; i < n; i++) {
+    const x = r.width * (0.15 + Math.random() * 0.7);
+    const y = r.height * (0.15 + Math.random() * 0.4);
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    for (let p = 0; p < 26; p++) {
+      const a = (Math.PI * 2 * p) / 26 + Math.random() * 0.3;
+      const v = 1.2 + Math.random() * 2.4;
+      rockets.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: 0.012 + Math.random() * 0.012, c, r: 1.6 + Math.random() * 1.6 });
+    }
+  }
+}
+
+function tickFx() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  ctx.clearRect(0, 0, r.width, r.height);
+  // snow
+  const target = snowHeavy ? 220 : 90;
+  while (snow.length < target) snow.push({ x: Math.random() * r.width, y: -5, r: 1 + Math.random() * 2.4, s: 0.6 + Math.random() * 1.6, o: 0.4 + Math.random() * 0.5 });
+  if (snow.length > target) snow.length = target;
+  ctx.fillStyle = "#fff";
+  for (const f of snow) {
+    f.y += f.s;
+    f.x += Math.sin(f.y / 30) * 0.4;
+    if (f.y > r.height + 5) { f.y = -5; f.x = Math.random() * r.width; }
+    ctx.globalAlpha = f.o;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // fireworks
+  rockets = rockets.filter((p) => p.life > 0);
+  for (const p of rockets) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.life -= p.decay;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.c;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(tickFx);
+}
+
+function maybeFireworks(force = false) {
+  const c = secretsCount();
+  if (c < 3) return;
+  const now = Date.now();
+  if (!force && (fwFiredFor.has(c) || now - lastFw < 3000)) return;
+  fwFiredFor.add(c);
+  lastFw = now;
+  launchFireworks(5);
+  playSound("firework");
+  fwBtn.classList.add("show");
+  say(c >= 5 ? "🎆 Небо взрывается от восторга!" : "🎆 Салют! Секретов всё больше!");
+}
+
+fwBtn.addEventListener("click", () => {
+  const now = Date.now();
+  if (now - lastFw < 3000) { say("Салют перезаряжается… 3 секунды 🎆"); return; }
+  lastFw = now;
+  launchFireworks(6);
+  playSound("firework");
+});
+
+/* ===== финал ===== */
+function checkFinale() {
+  if (secretsCount() === 5) {
+    finaleEl.classList.add("show");
+    say(`✨ ${NAME}, все чудеса найдены! С Новым годом! ✨`);
+  }
+}
+
+renderProgress();
+resizeFx();
+seedSnow();
+requestAnimationFrame(tickFx);
+</script>
+</body>
+</html>

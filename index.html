@@ -33,59 +33,46 @@
       margin: 0 auto;
       padding: 0 1rem 3rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
 
-    .card {
+    @media (max-width: 700px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .column {
       background: #fff;
       border-radius: 16px;
-      overflow: hidden;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-image {
-      aspect-ratio: 4 / 3;
-      background: #e8e2d4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-    }
-
-    .card-body {
       padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      flex: 1;
     }
 
-    .card-body h2 {
+    .column h2 {
       font-size: 1.2rem;
-    }
-
-    .card-body p {
-      color: #6b6b6b;
-      font-size: 0.95rem;
-      flex: 1;
-    }
-
-    .card-body a {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.6rem 1rem;
-      background: #1f4d3a;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
+      margin-bottom: 1rem;
       text-align: center;
     }
 
-    .card-body a:hover {
-      background: #16382a;
+    .column ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .column a {
+      display: block;
+      padding: 0.75rem 1rem;
+      background: #f6f3ec;
+      border-radius: 10px;
+      color: #2b2b2b;
+      text-decoration: none;
+    }
+
+    .column a:hover {
+      background: #1f4d3a;
+      color: #fff;
     }
 
     footer {
@@ -100,36 +87,36 @@
 
   <header>
     <h1>🎄 Новогодние открытки</h1>
-    <p>Простой шаблон для праздничных поздравлений</p>
+    <p>Выберите открытку из списка</p>
   </header>
 
   <main>
-    <article class="card">
-      <div class="card-image">❄️</div>
-      <div class="card-body">
-        <h2>Снежное чудо</h2>
-        <p>Тёплое поздравление для друзей и близких.</p>
-        <a href="#">Открыть</a>
-      </div>
-    </article>
+    <section class="column">
+      <h2>Her</h2>
+      <ul>
+        <li><a href="greentree.html">Green Tree</a></li>
+        <li><a href="her-snow-queen.html">Snow Queen (mock)</a></li>
+        <li><a href="her-winter-rose.html">Winter Rose (mock)</a></li>
+      </ul>
+    </section>
 
-    <article class="card">
-      <div class="card-image">🎁</div>
-      <div class="card-body">
-        <h2>Подарок под ёлкой</h2>
-        <p>Классическая открытка с пожеланиями счастья.</p>
-        <a href="#">Открыть</a>
-      </div>
-    </article>
+    <section class="column">
+      <h2>Him</h2>
+      <ul>
+        <li><a href="him-frost-night.html">Frost Night (mock)</a></li>
+        <li><a href="him-woodland.html">Woodland (mock)</a></li>
+        <li><a href="him-starlight.html">Starlight (mock)</a></li>
+      </ul>
+    </section>
 
-    <article class="card">
-      <div class="card-image">✨</div>
-      <div class="card-body">
-        <h2>Волшебная ночь</h2>
-        <p>Минималистичный дизайн для новогодней ночи.</p>
-        <a href="#">Открыть</a>
-      </div>
-    </article>
+    <section class="column">
+      <h2>General</h2>
+      <ul>
+        <li><a href="merry-lights.html">Merry Lights (mock)</a></li>
+        <li><a href="cozy-fireplace.html">Cozy Fireplace (mock)</a></li>
+        <li><a href="midnight-chimes.html">Midnight Chimes (mock)</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer>
