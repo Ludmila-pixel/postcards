@@ -1,0 +1,255 @@
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg1: #050816;
+    --bg2: #0d1430;
+    --gold: #ffd76a;
+    --card: rgba(255, 255, 255, 0.08);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, var(--bg1), var(--bg2) 70%, #050816);
+    color: #fff;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 1s;
+  }
+  /* после свечей фон чуть светлее — видно, что они освещают */
+  body.candles-on {
+    --bg1: #0d1332;
+    --bg2: #1c2a5e;
+  }
+
+  header {
+    text-align: center;
+    padding: 0.6rem 3.5rem 0.2rem;
+    position: relative;
+    z-index: 3;
+  }
+  header h1 {
+    font-size: clamp(1.15rem, 5.2vw, 1.7rem);
+    font-weight: 800;
+    text-shadow: 0 2px 14px rgba(255, 215, 106, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header h1 .name { color: var(--gold); }
+  #progress {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #cdd6ff;
+    background: var(--card);
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .corner {
+    position: fixed;
+    top: 0.5rem;
+    z-index: 5;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .corner.left { left: 0.5rem; }
+  .corner.right { right: 0.5rem; }
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    touch-action: manipulation;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  #fw-btn { display: none; }
+  #fw-btn.show { display: block; animation: pop-in 0.4s ease; }
+  @keyframes pop-in {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  #stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #tree-host {
+    height: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #tree-svg {
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 400 / 560;
+  }
+  #fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hopper {
+    position: fixed;
+    z-index: 20;
+    font-size: 2rem;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  #finale {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    transform: translateX(-50%) scale(0);
+    z-index: 4;
+    background: rgba(20, 12, 4, 0.88);
+    border: 2px solid var(--gold);
+    color: #fff;
+    padding: 0.7rem 1.1rem;
+    border-radius: 16px;
+    font-size: clamp(0.9rem, 4.4vw, 1.1rem);
+    font-weight: 700;
+    text-align: center;
+    max-width: 92%;
+    box-shadow: 0 0 30px rgba(255, 215, 106, 0.5);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  #finale.show { transform: translateX(-50%) scale(1); }
+  #finale .name { color: var(--gold); }
+
+  footer {
+    z-index: 3;
+    text-align: center;
+    padding: 0.45rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    font-size: clamp(0.8rem, 3.8vw, 0.95rem);
+    color: #dfe4ff;
+    min-height: 2.4em;
+  }
+  #hint { text-wrap: balance; }
+
+  /* ---------- игрушки: все шары одинаковые, разница только в цвете ---------- */
+  .toy { cursor: pointer; outline: none; touch-action: manipulation; }
+  .toy .hit { fill: transparent; }
+  .toy:focus-visible .hit { fill: rgba(255, 255, 255, 0.12); }
+  .toy .sway { transform-box: fill-box; transform-origin: 50% 0%; }
+  .toy.wobble .sway { animation: wobble 0.55s ease; }
+  @keyframes wobble {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(14deg); }
+    55% { transform: rotate(-11deg); }
+    80% { transform: rotate(6deg); }
+    100% { transform: rotate(0); }
+  }
+  .toy.secretering .bulb { filter: drop-shadow(0 0 10px #fff); }
+  .toy.secret .prog {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #fff;
+    text-anchor: middle;
+    opacity: 0;
+    transition: opacity 0.3s;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.7);
+    stroke-width: 3px;
+  }
+  .toy.secret.touched .prog { opacity: 1; }
+  .toy.secret.done .prog { opacity: 1; fill: var(--gold); }
+  .toy.secret.done .bulb { filter: drop-shadow(0 0 12px var(--gold)); }
+
+  #toy-star .bulb { filter: drop-shadow(0 0 6px rgba(255, 215, 106, 0.6)); }
+  #toy-star.done .bulb { filter: drop-shadow(0 0 18px var(--gold)); }
+
+  /* короткие заячьи ушки */
+  .ears { animation: ear-wiggle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes ear-wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  /* свечи на краях веток + ореол света */
+  #candle-glow { opacity: 0; transition: opacity 1s; }
+  body.candles-on #candle-glow { opacity: 0.55; }
+  #candles { opacity: 0; transition: opacity 0.8s; }
+  body.candles-on #candles { opacity: 1; }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 0.5s ease-in-out infinite alternate; }
+  .flame:nth-child(odd) { animation-delay: 0.15s; }
+  @keyframes flick {
+    from { transform: scaleY(1) scaleX(1); opacity: 1; }
+    to { transform: scaleY(1.18) scaleX(0.92); opacity: 0.85; }
+  }
+
+  /* луна + крупные звёзды */
+  #moon { opacity: 0.35; transition: opacity 0.8s; }
+  #sky-stars { opacity: 0.18; transition: opacity 0.8s; }
+  body.sky-on #moon { opacity: 1; filter: drop-shadow(0 0 16px #fef3c7); }
+  body.sky-on #sky-stars { opacity: 1; }
+
+  /* зайцы под ёлкой: позиция — SVG-атрибут на внешнем g,
+     анимация — на внутреннем .bun-in (CSS-трансформ на внешнем
+     перебил бы координаты и унёс зайца в угол) */
+  .bunny { opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+  .bunny.out { opacity: 1; pointer-events: auto; cursor: pointer; }
+  .bunny .bun-in {
+    transform: translateY(30px) scale(0.6);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bunny.out .bun-in { transform: translateY(0) scale(1); }
+  .bunny .bun-num {
+    font-size: 13px;
+    font-weight: 800;
+    fill: var(--gold);
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.75);
+    stroke-width: 3px;
+    transition: opacity 0.6s;
+  }
+  #bunnies.done .bun-num { opacity: 0; }
+  .bunny.wave .bunny-arm { animation: wave 0.5s ease 2; transform-box: fill-box; transform-origin: 0% 100%; }
+  @keyframes wave {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(-35deg); }
+  }
+
+  /* Дед Мороз на переднем плане: позиция — SVG-атрибут,
+     масштаб — на внутреннем .moroz-in (иначе уедет в угол) */
+  #moroz { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+  #moroz.show { opacity: 1; }
+  #moroz .moroz-in {
+    transform: scale(0.6);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  #moroz.show .moroz-in { transform: scale(1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toy.wobble .sway, .ears, .flame { animation: none; }
+    .bunny { transition: opacity 0.2s; }
+  }

@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="tree-svg" viewBox="0 0 400 560" role="img" aria-label="Новогодняя ёлка с игрушками. Нажимайте на игрушки!">
+    <defs>
+      <linearGradient id="fir" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#35855a" />
+        <stop offset="1" stop-color="#1a4a2e" />
+      </linearGradient>
+      <linearGradient id="fir-dark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b7048" />
+        <stop offset="1" stop-color="#143a24" />
+      </linearGradient>
+      <radialGradient id="ball-shine" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.9" />
+        <stop offset="0.4" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="warm-glow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffd76a" stop-opacity="0.55" />
+        <stop offset="1" stop-color="#ffd76a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- небо: луна + крупные звёзды -->
+    <g id="sky-stars" fill="#fff">
+      <circle cx="40" cy="50" r="3" />
+      <circle cx="90" cy="30" r="2.2" />
+      <circle cx="140" cy="70" r="2.8" />
+      <circle cx="260" cy="36" r="2.6" />
+      <circle cx="310" cy="80" r="3" />
+      <circle cx="355" cy="45" r="2.4" />
+      <circle cx="330" cy="140" r="2.2" />
+      <circle cx="60" cy="130" r="2.4" />
+      <circle cx="30" cy="220" r="2.2" />
+      <circle cx="370" cy="210" r="2.6" />
+    </g>
+    <g id="moon" transform="translate(335,95)">
+      <circle r="22" fill="#fef3c7" />
+      <circle cx="-7" cy="-4" r="4.5" fill="#e8d9a0" />
+      <circle cx="6" cy="6" r="3" fill="#e8d9a0" />
+    </g>
+
+    <!-- снег под ёлкой -->
+    <ellipse cx="200" cy="525" rx="190" ry="30" fill="#e9eefc" opacity="0.92" />
+    <ellipse cx="200" cy="518" rx="150" ry="20" fill="#ffffff" opacity="0.9" />
+
+    <!-- пенёк + подарки -->
+    <rect x="184" y="452" width="32" height="58" rx="8" fill="#5d3a20" />
+    <ellipse cx="200" cy="454" rx="16" ry="5" fill="#8a613c" />
+    <ellipse cx="200" cy="454" rx="10" ry="3" fill="#c49a6c" />
+    <g transform="translate(106,485)">
+      <rect x="-22" y="-18" width="44" height="34" rx="4" fill="#c0392b" />
+      <rect x="-4" y="-18" width="8" height="34" fill="#ffd76a" />
+    </g>
+    <g transform="translate(296,488)">
+      <rect x="-20" y="-16" width="40" height="30" rx="4" fill="#2471a3" />
+      <rect x="-4" y="-16" width="8" height="30" fill="#ffd76a" />
+    </g>
+
+    <!-- ===== ЁЛКА: лохматые ярусы с фестонами веток ===== -->
+    <g id="tree">
+      <!-- ярус 1 -->
+      <path d="M200 52 L145 175 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 L200 52 Z" fill="url(#fir)" />
+      <!-- ярус 2 -->
+      <path d="M200 128 L110 285 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 L200 128 Z" fill="url(#fir-dark)" />
+      <!-- ярус 3 -->
+      <path d="M200 208 L85 385 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 6 7 10 4 L200 208 Z" fill="url(#fir)" />
+      <!-- ярус 4 -->
+      <path d="M200 298 L50 498 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 11 12 22 0 q 4 5 8 2 L200 298 Z" fill="url(#fir-dark)" />
+      <!-- свет слева: блики хвои -->
+      <g stroke="#5da87a" stroke-width="4" stroke-linecap="round" opacity="0.7">
+        <path d="M175 100 L160 140" /><path d="M168 190 L150 235" />
+        <path d="M160 270 L138 320" /><path d="M150 360 L124 415" />
+        <path d="M140 440 L112 490" />
+      </g>
+      <!-- тень справа -->
+      <g stroke="#0f2f1c" stroke-width="5" stroke-linecap="round" opacity="0.55">
+        <path d="M228 105 L244 145" /><path d="M236 200 L256 250" />
+        <path d="M244 285 L268 340" /><path d="M252 370 L280 425" />
+        <path d="M262 445 L292 492" />
+      </g>
+      <!-- иголки: короткие штрихи по веткам -->
+      <g stroke="#3f9c5f" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+        <path d="M185 120 l-12 4 M215 120 l12 4" />
+        <path d="M175 215 l-13 5 M225 215 l13 5" />
+        <path d="M165 310 l-13 5 M235 310 l13 5" />
+        <path d="M155 405 l-13 5 M245 405 l13 5" />
+        <path d="M185 250 l-12 4 M215 250 l12 4" />
+        <path d="M180 350 l-12 4 M220 350 l12 4" />
+      </g>
+      <!-- снег на ветках -->
+      <g stroke="#fff" fill="none" stroke-linecap="round" opacity="0.9">
+        <path d="M145 175 Q200 162 255 175" stroke-width="5" />
+        <path d="M110 285 Q200 270 290 285" stroke-width="6" />
+        <path d="M85 385 Q200 370 315 385" stroke-width="6" />
+        <path d="M50 498 Q200 480 350 498" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- ореол света от свечей -->
+    <ellipse id="candle-glow" cx="200" cy="400" rx="185" ry="130" fill="url(#warm-glow)" />
+
+    <!-- свечи НА КРАЯХ веток -->
+    <g id="candles">
+      <g transform="translate(110,263)">
+        <rect x="-7" y="0" width="14" height="8" rx="2" fill="#6b4226" />
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#f5f0e1" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+      <g transform="translate(290,263)">
+        <rect x="-7" y="0" width="14" height="8" rx="2" fill="#6b4226" />
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#f5f0e1" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+      <g transform="translate(62,474)">
+        <rect x="-7" y="0" width="14" height="8" rx="2" fill="#6b4226" />
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#e8dcc3" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+      <g transform="translate(338,474)">
+        <rect x="-7" y="0" width="14" height="8" rx="2" fill="#6b4226" />
+        <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#e8dcc3" />
+        <ellipse class="flame" cx="0" cy="-32" rx="5" ry="8" fill="#ffb703" />
+        <ellipse class="flame" cx="0" cy="-30" rx="2.4" ry="4" fill="#fff3b0" />
+      </g>
+    </g>
+
+    <!-- ================= ИГРУШКИ: все шары одинаковые, разница только в цвете ================= -->
+    <!-- СЕКРЕТ: звезда (5 кликов -> Дед Мороз, салюта от звезды нет) -->
+    <g class="toy secret" id="toy-star" data-secret="star" data-need="5"
+       transform="translate(200,36)" tabindex="0" role="button" aria-label="Звезда на макушке. Секретная игрушка.">
+      <circle class="hit" r="32" />
+      <g class="sway">
+        <polygon class="bulb" points="0,-24 7,-7 24,-7 10,4 14,21 0,10 -14,21 -10,4 -24,-7 -7,-7"
+                 fill="#ffd76a" stroke="#b8860b" stroke-width="2" stroke-linejoin="round" />
+        <text class="prog" y="40">0/5</text>
+      </g>
+    </g>
+
+    <g class="toy" data-id="p1" transform="translate(168,138)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#e74c3c" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p2" transform="translate(234,146)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#3498db" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+
+    <!-- СЕКРЕТ: снежный шар (3 клика -> снег на 5 секунд, выглядит как все) -->
+    <g class="toy secret" id="toy-snow" data-secret="snow" data-need="3"
+       transform="translate(200,196)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#aed6f1" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" />
+        <text class="prog" y="32">0/3</text></g>
+    </g>
+
+    <g class="toy" data-id="p3" transform="translate(200,246)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#f1c40f" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy bunny-ball" data-bunny="b1" transform="translate(142,248)" tabindex="0" role="button" aria-label="Шарик с заячьими ушками">
+      <circle class="hit" r="30" /><g class="sway">
+        <g transform="rotate(320)">
+        <g class="ears" fill="#f2ede4" stroke="#b9ac9c" stroke-width="1.5">
+          <ellipse cx="-6" cy="-15" rx="4" ry="7" />
+          <ellipse cx="6" cy="-15" rx="4" ry="7" />
+          <ellipse cx="-6" cy="-15" rx="1.6" ry="4.5" fill="#f5b7c8" stroke="none" />
+          <ellipse cx="6" cy="-15" rx="1.6" ry="4.5" fill="#f5b7c8" stroke="none" />
+        </g>
+        </g>
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#9b59b6" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p4" transform="translate(258,248)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#2ecc71" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p5" transform="translate(172,300)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#fd79a8" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p6" transform="translate(230,300)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#e67e22" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+
+    <g class="toy bunny-ball" data-bunny="b2" transform="translate(112,372)" tabindex="0" role="button" aria-label="Шарик с заячьими ушками">
+      <circle class="hit" r="30" /><g class="sway">
+        <g transform="rotate(320)">
+        <g class="ears" fill="#f2ede4" stroke="#b9ac9c" stroke-width="1.5">
+          <ellipse cx="-6" cy="-15" rx="4" ry="7" />
+          <ellipse cx="6" cy="-15" rx="4" ry="7" />
+          <ellipse cx="-6" cy="-15" rx="1.6" ry="4.5" fill="#f5b7c8" stroke="none" />
+          <ellipse cx="6" cy="-15" rx="1.6" ry="4.5" fill="#f5b7c8" stroke="none" />
+        </g>
+        </g>
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#e74c3c" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <!-- СЕКРЕТ: шар со свечами (3 клика -> свечи на ветках) -->
+    <g class="toy secret" id="toy-candle" data-secret="candles" data-need="3"
+       transform="translate(162,382)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#f39c12" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" />
+        <text class="prog" y="32">0/3</text></g>
+    </g>
+    <!-- СЕКРЕТ: лунный шар (5 кликов -> яркое небо) -->
+    <g class="toy secret" id="toy-moon" data-secret="sky" data-need="5"
+       transform="translate(212,392)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#5d6d7e" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" />
+        <text class="prog" y="32">0/5</text></g>
+    </g>
+    <g class="toy" data-id="p7" transform="translate(262,382)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#1abc9c" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy bunny-ball" data-bunny="b3" transform="translate(296,366)" tabindex="0" role="button" aria-label="Шарик с заячьими ушками">
+      <circle class="hit" r="30" /><g class="sway">
+        <g transform="rotate(320)">
+        <g class="ears" fill="#f2ede4" stroke="#b9ac9c" stroke-width="1.5">
+          <ellipse cx="-6" cy="-15" rx="4" ry="7" />
+          <ellipse cx="6" cy="-15" rx="4" ry="7" />
+          <ellipse cx="-6" cy="-15" rx="1.6" ry="4.5" fill="#f5b7c8" stroke="none" />
+          <ellipse cx="6" cy="-15" rx="1.6" ry="4.5" fill="#f5b7c8" stroke="none" />
+        </g>
+        </g>
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#3498db" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p8" transform="translate(140,432)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#8e44ad" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+    <g class="toy" data-id="p9" transform="translate(262,436)" tabindex="0" role="button" aria-label="Шарик">
+      <circle class="hit" r="28" /><g class="sway">
+        <line x1="0" y1="-26" x2="0" y2="-14" stroke="#c9a227" stroke-width="2" />
+        <circle class="bulb" r="14" fill="#bdc3c7" /><circle r="14" fill="url(#ball-shine)" />
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
+    </g>
+
+    <!-- ================= ЗАЙЦЫ: сидят ровно под ёлкой рядом с пеньком ================= -->
+    <g id="bunnies">
+      <g class="bunny" id="bun-b1" data-bunny="b1" transform="translate(150,506)" tabindex="0" role="button" aria-label="Зайчик. Нажмите, чтобы он спрятался.">
+       <g class="bun-in">
+        <ellipse cx="0" cy="0" rx="17" ry="12" fill="#f2ede4" />
+        <circle cx="0" cy="-14" r="11" fill="#f7f3ea" />
+        <ellipse cx="-6" cy="-30" rx="4" ry="11" fill="#f7f3ea" stroke="#b9ac9c" />
+        <ellipse cx="6" cy="-30" rx="4" ry="11" fill="#f7f3ea" stroke="#b9ac9c" />
+        <circle cx="-4" cy="-15" r="1.6" fill="#222" /><circle cx="4" cy="-15" r="1.6" fill="#222" />
+        <ellipse class="bunny-arm" cx="12" cy="-4" rx="3" ry="6" fill="#e7dfd2" />
+        <text class="bun-num" y="22"></text>
+       </g>
+      </g>
+      <g class="bunny" id="bun-b2" data-bunny="b2" transform="translate(200,510)" tabindex="0" role="button" aria-label="Зайчик. Нажмите, чтобы он спрятался.">
+       <g class="bun-in">
+        <ellipse cx="0" cy="0" rx="17" ry="12" fill="#e9e2d5" />
+        <circle cx="0" cy="-14" r="11" fill="#f2ede4" />
+        <ellipse cx="-11" cy="-26" rx="4" ry="11" fill="#f2ede4" stroke="#b9ac9c" transform="rotate(-18 -11 -26)" />
+        <ellipse cx="6" cy="-30" rx="4" ry="11" fill="#f2ede4" stroke="#b9ac9c" />
+        <circle cx="-4" cy="-15" r="1.6" fill="#222" /><circle cx="4" cy="-15" r="1.6" fill="#222" />
+        <ellipse class="bunny-arm" cx="12" cy="-4" rx="3" ry="6" fill="#ddd5c4" />
+        <text class="bun-num" y="22"></text>
+       </g>
+      </g>
+      <g class="bunny" id="bun-b3" data-bunny="b3" transform="translate(250,506)" tabindex="0" role="button" aria-label="Зайчик. Нажмите, чтобы он спрятался.">
+       <g class="bun-in">
+        <ellipse cx="0" cy="0" rx="17" ry="12" fill="#f7f3ea" />
+        <circle cx="0" cy="-14" r="11" fill="#faf7f0" />
+        <ellipse cx="-6" cy="-30" rx="4" ry="11" fill="#faf7f0" stroke="#b9ac9c" />
+        <ellipse cx="11" cy="-26" rx="4" ry="11" fill="#faf7f0" stroke="#b9ac9c" transform="rotate(18 11 -26)" />
+        <circle cx="-4" cy="-15" r="1.6" fill="#222" /><circle cx="4" cy="-15" r="1.6" fill="#222" />
+        <ellipse class="bunny-arm" cx="12" cy="-4" rx="3" ry="6" fill="#e7dfd2" />
+        <text class="bun-num" y="22"></text>
+       </g>
+      </g>
+    </g>
+
+    <!-- ================= ДЕД МОРОЗ: передний план, ~1/3 ёлки, непрозрачный ================= -->
+    <g id="moroz" transform="translate(200,330)">
+     <g class="moroz-in">
+      <!-- руки -->
+      <rect x="-78" y="-8" width="26" height="62" rx="13" fill="#b03a2e" />
+      <rect x="52" y="-8" width="26" height="62" rx="13" fill="#b03a2e" />
+      <rect x="-78" y="40" width="26" height="16" rx="8" fill="#f5f0e1" />
+      <rect x="52" y="40" width="26" height="16" rx="8" fill="#f5f0e1" />
+      <!-- шуба -->
+      <path d="M-62 92 L-50 -28 Q0 -44 50 -28 L62 92 Z" fill="#c0392b" />
+      <rect x="-62" y="72" width="124" height="20" fill="#f5f0e1" />
+      <rect x="-14" y="-28" width="28" height="120" fill="#f5f0e1" opacity="0.9" />
+      <rect x="-46" y="34" width="92" height="18" fill="#2b2b2b" />
+      <rect x="-12" y="32" width="24" height="22" rx="4" fill="none" stroke="#ffd76a" stroke-width="4" />
+      <!-- голова -->
+      <circle cx="0" cy="-62" r="30" fill="#ffd9b3" />
+      <!-- борода -->
+      <ellipse cx="0" cy="-34" rx="34" ry="30" fill="#ffffff" />
+      <ellipse cx="-14" cy="-52" rx="9" ry="5" fill="#ffffff" />
+      <ellipse cx="14" cy="-52" rx="9" ry="5" fill="#ffffff" />
+      <!-- глаза, брови, нос -->
+      <circle cx="-11" cy="-66" r="3" fill="#222" />
+      <circle cx="11" cy="-66" r="3" fill="#222" />
+      <rect x="-17" y="-76" width="12" height="4" rx="2" fill="#fff" />
+      <rect x="5" y="-76" width="12" height="4" rx="2" fill="#fff" />
+      <circle cx="0" cy="-58" r="5" fill="#f4a3a3" />
+      <circle cx="-20" cy="-56" r="4" fill="#f5b7b1" opacity="0.8" />
+      <circle cx="20" cy="-56" r="4" fill="#f5b7b1" opacity="0.8" />
+      <!-- шапка -->
+      <path d="M-30 -80 Q0 -112 30 -80 L30 -72 L-30 -72 Z" fill="#c0392b" />
+      <rect x="-32" y="-82" width="64" height="14" rx="7" fill="#f5f0e1" />
+      <circle cx="34" cy="-92" r="9" fill="#ffffff" />
+     </g>
+    </g>
+  </svg>
