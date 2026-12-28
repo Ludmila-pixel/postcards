@@ -1,0 +1,135 @@
+/* Форма входа хаба. Это сокрытие ссылок, а не авторизация. */
+
+html.hub-locked main {
+  display: none;
+}
+
+.hub-login,
+.hub-login * {
+  box-sizing: border-box;
+}
+
+.hub-login {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.hub-login__card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+}
+
+.hub-login__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.hub-login__title {
+  font-size: clamp(1.1rem, 4vw, 1.25rem);
+  font-weight: 700;
+  color: #2b2b2b;
+  cursor: pointer;
+}
+
+.hub-login__icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  background: #f6f3ec;
+  overflow: hidden;
+}
+
+.hub-login__icon img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.hub-login__icon-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  font-weight: 600;
+  color: #1f4d3a;
+  text-align: center;
+  word-break: break-all;
+}
+
+.hub-login__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hub-login__row input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #2b2b2b;
+  background: #fff;
+  border: 1px solid #d8d2c4;
+  border-radius: 10px;
+}
+
+.hub-login__row input:focus {
+  outline: 2px solid #1f4d3a;
+  outline-offset: 1px;
+  border-color: #1f4d3a;
+}
+
+.hub-login__row button {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1f4d3a;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hub-login__row button:hover {
+  background: #173d2e;
+}
+
+.hub-login__row button:focus-visible {
+  outline: 2px solid #ffd76a;
+  outline-offset: 2px;
+}
+
+.hub-login__error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.hub-login__error:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 420px) {
+  .hub-login__card {
+    padding: 1.15rem;
+  }
+
+  .hub-login__row button {
+    flex: 1 1 100%;
+  }
+}
