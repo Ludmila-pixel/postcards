@@ -94,20 +94,64 @@ function activate(el) {
   playSound("pop");
 }
 
-/* ===== Дед Мороз: появляется на переднем плане, говорит — и пропадает ===== */
-let morozTimer = null;
-function showMoroz() {
-  morozEl.classList.add("show");
-  if (morozTimer) clearTimeout(morozTimer);
-  // голос Деда Мороза играет всегда (это награда за секрет), даже если звук выключен
+/* ===== Дед Мороз: появляется перед ёлкой, машет пока играет поздравление,
+   уходит вправо поверх ёлки, выходит за её край, переходит в слой за ёлкой
+   и возвращается чуть левее, чтобы встать справа на виду ===== */
+let morozShown = false;
+let morozWalkStarted = false;
+let morozVoice = null;
+
+function playMorozVoice(onEnd) {
   try {
-    const a = new Audio("sound/moroz.mp3");
-    a.volume = 0.9;
-    a.onended = () => morozEl.classList.remove("show");
-    a.play().catch(() => {});
-    morozTimer = setTimeout(() => morozEl.classList.remove("show"), 4000);
+    if (!morozVoice) morozVoice = new Audio("sound/moroz.mp3");
+    // одна и та же запись: пока играет — второй раз не запускаем
+    if (!morozVoice.paused) return;
+    morozVoice.currentTime = 0;
+    morozVoice.volume = 0.9;
+    morozVoice.onended = onEnd || null;
+    const started = morozVoice.play();
+    if (started && started.catch) {
+      started.catch(() => {
+        // файла нет или звук недоступен — не ждём окончания записи
+        morozVoice.onended = null;
+        if (onEnd) setTimeout(onEnd, 2500);
+      });
+    }
   } catch (e) {
-    morozTimer = setTimeout(() => morozEl.classList.remove("show"), 2800);
+    if (onEnd) setTimeout(onEnd, 2500);
+  }
+}
+
+function startMorozWalk() {
+  if (morozWalkStarted) return;
+  morozWalkStarted = true;
+  // 3-4. идёт вправо поверх ёлки до крайней правой позиции
+  morozEl.classList.add("walking", "leaving");
+  setTimeout(() => {
+    // 5. на крайней правой позиции переводим слой под ёлку
+    const treeEl = document.getElementById("tree");
+    if (treeEl && treeEl.parentNode) {
+      treeEl.parentNode.insertBefore(morozEl, treeEl);
+    }
+    // .leaving не снимаем: фиксируем крайнюю правую позицию как старт возврата
+    void morozEl.getBoundingClientRect();
+    // 6. шагами возвращается чуть левее уже за ёлкой
+    morozEl.classList.add("arrived");
+    setTimeout(() => {
+      morozEl.classList.remove("walking", "leaving");
+      morozEl.classList.add("settled");
+    }, 1700);
+  }, 1900);
+}
+
+function showMoroz() {
+  if (!morozShown) {
+    morozShown = true;
+    morozEl.classList.add("show");
+    // 1-2. появляется перед ёлкой; машет, пока звучит поздравление
+    playMorozVoice(startMorozWalk);
+  } else {
+    playMorozVoice();
   }
 }
 

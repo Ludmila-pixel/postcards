@@ -16,6 +16,41 @@
         <stop offset="0" stop-color="#ffd76a" stop-opacity="0.55" />
         <stop offset="1" stop-color="#ffd76a" stop-opacity="0" />
       </radialGradient>
+      <!-- градиенты Деда Мороза (из Ded_Moroz.svg) -->
+      <linearGradient id="beard-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="68%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#ffe7c2" />
+      </linearGradient>
+      <linearGradient id="hair-left-grad" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="55%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#ffdfb3" />
+      </linearGradient>
+      <linearGradient id="hair-right-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="55%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#ffdfb3" />
+      </linearGradient>
+      <radialGradient id="cheek-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f26b35" stop-opacity="0.85" />
+        <stop offset="60%" stop-color="#f58b56" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#ffd5ad" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="nose-grad" x1="404.73614" y1="258.58761" x2="404.73614" y2="310.11745" gradientTransform="matrix(1.1176513,0,0,0.89473346,-4.460348,0)" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ffd4a8" />
+        <stop offset="55%" stop-color="#ffa970" />
+        <stop offset="100%" stop-color="#eb713b" />
+      </linearGradient>
+      <linearGradient id="face-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffdfb8" />
+        <stop offset="100%" stop-color="#ffd0a1" />
+      </linearGradient>
+      <linearGradient id="staff-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#d4f4ff" />
+        <stop offset="50%" stop-color="#ade8ff" />
+        <stop offset="100%" stop-color="#8fdcff" />
+      </linearGradient>
     </defs>
 
     <!-- небо: луна + крупные звёзды -->
@@ -264,58 +299,99 @@
         <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#fff" opacity="0.7" /></g>
     </g>
 
-    <!-- ================= ДЕД МОРОЗ: порядок слоёв от задних к передним ================= -->
-    <g id="moroz" transform="translate(200,535)">
-      <g class="moroz-in">
-        <!-- 1. Посох позади фигуры: ровное древко и простое навершие -->
-        <path d="M68 -308 L73 -308 L74 -11 L67 -11 Z" fill="#78b6d6" />
-        <path d="M64 -310 L77 -310 L77 -306 L64 -306 Z" fill="#5b9fc3" />
-        <path d="M70.5 -345 L64.5 -332 Q63 -326 70.5 -322 Q78 -326 76.5 -332 Z" fill="#78b6d6" />
-        <circle cx="70.5" cy="-328" r="4" fill="#f1c40f" />
-        <circle cx="70.5" cy="-318" r="7" fill="#78b6d6" />
-        <path d="M63.5 -318 Q70.5 -321 77.5 -318 L76 -314 Q70.5 -312 65 -314 Z" fill="#d8edf5" />
-        <path d="M62 -9 Q70.5 -5 79 -9 L75 -6 L66 -6 Z" fill="#78b6d6" />
-
-        <!-- 2. Ноги и задние части рукавов -->
-        <path d="M-43 -36 L-43 -13 Q-43 -4 -34 -4 L-14 -4 Q-8 -4 -8 -12 L-8 -36 Z" fill="#8c1720" />
-        <path d="M10 -36 L10 -12 Q10 -4 18 -4 L39 -4 Q47 -4 47 -13 L46 -36 Z" fill="#8c1720" />
-        <path d="M-39 -229 Q-51 -220 -59 -199 L-79 -165 Q-83 -157 -76 -151 L-67 -145 Q-59 -140 -54 -150 L-31 -188 L-23 -218 Z" fill="#c71922" />
-        <path d="M37 -226 Q53 -222 62 -207 L77 -184 Q82 -176 76 -169 L67 -163 Q59 -160 54 -168 L33 -194 L23 -218 Z" fill="#c71922" />
-
-        <!-- 3. Основной кафтан закрывает верх рукавов -->
-        <path d="M-36 -230 Q0 -246 36 -230 Q51 -221 55 -195 L78 -55 Q81 -39 67 -31 Q34 -17 0 -18 Q-37 -17 -68 -31 Q-82 -38 -78 -55 L-55 -195 Q-51 -220 -36 -230 Z" fill="#c71922" />
-
-        <!-- 4. Светлая передняя вставка, полы и подол -->
-        <path d="M-13 -224 Q0 -218 13 -224 L17 -47 Q0 -38 -17 -47 Z" fill="#f3f6f6" />
-        <path d="M-37 -228 Q-47 -220 -51 -194 L-74 -54 Q-76 -43 -66 -39 Q-56 -35 -51 -47 L-30 -190 Q-26 -211 -20 -222 Z" fill="#e8f1f4" />
-        <path d="M37 -228 Q47 -220 51 -194 L74 -54 Q76 -43 66 -39 Q56 -35 51 -47 L30 -190 Q26 -211 20 -222 Z" fill="#e8f1f4" />
-        <path d="M-72 -48 Q0 -31 72 -48 L76 -35 Q0 -17 -76 -35 Z" fill="#e8f1f4" />
-
-        <!-- 5. Манжеты, простая золотая рукоять и кисти перед кафтаном -->
-        <path d="M-79 -164 Q-66 -159 -55 -151 L-61 -138 Q-64 -132 -71 -136 L-82 -143 Q-87 -147 -84 -153 Z" fill="#f3f6f6" />
-        <path d="M-80 -141 Q-72 -136 -65 -139 L-62 -129 Q-63 -118 -72 -115 Q-81 -115 -85 -125 Q-87 -134 -80 -141 Z" fill="#a91520" />
-        <path d="M65 -178 Q75 -184 83 -177 L88 -168 Q90 -161 83 -156 L75 -151 Q68 -149 64 -156 L59 -165 Z" fill="#f3f6f6" />
-        <circle cx="74" cy="-174" r="9" fill="#d68a24" />
-        <circle cx="74" cy="-174" r="5" fill="#f1c40f" />
-        <path d="M68 -160 Q75 -166 84 -160 Q91 -154 87 -145 Q83 -137 75 -139 Q67 -140 64 -148 Q62 -155 68 -160 Z" fill="#a91520" />
-
-        <!-- 6. Воротник, шапка и лицо -->
-        <path d="M-31 -244 Q0 -230 31 -244 L38 -231 Q0 -215 -38 -231 Z" fill="#e8f1f4" />
-        <path d="M-24 -285 Q-23 -305 0 -307 Q23 -305 24 -285 L21 -263 Q16 -249 0 -249 Q-16 -249 -21 -263 Z" fill="#f0b68e" />
-
-        <!-- шапка рисуется поверх лба, меховой край поверх шапки -->
-        <path d="M-24 -286 Q-29 -306 -19 -319 Q-10 -328 0 -329 Q13 -328 22 -316 Q29 -304 24 -286 Q0 -279 -24 -286 Z" fill="#b91620" />
-        <path d="M-28 -292 Q0 -283 28 -292 L28 -282 Q0 -273 -28 -282 Z" fill="#f3f6f6" />
-
-        <!-- 7. Борода поверх лица и воротника -->
-        <path d="M-21 -278 Q-33 -268 -31 -250 Q-31 -229 -39 -214 Q-44 -196 -33 -182 Q-26 -174 -18 -181 Q-11 -169 0 -169 Q11 -169 18 -181 Q27 -174 34 -183 Q44 -195 39 -214 Q31 -230 31 -250 Q33 -268 21 -278 Q0 -267 -21 -278 Z" fill="#ffffff" stroke="#d5e2e8" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M-22 -261 Q-11 -270 0 -260 Q11 -270 22 -261 Q18 -250 8 -248 Q0 -251 -8 -248 Q-18 -250 -22 -261 Z" fill="#ffffff" stroke="#d5e2e8" stroke-width="1.2" stroke-linejoin="round" />
-
-        <!-- 8. Простые черты лица поверх бороды -->
-        <circle cx="-8" cy="-280" r="2.8" fill="#332725" />
-        <circle cx="8" cy="-280" r="2.8" fill="#332725" />
-        <path d="M-11 -263 Q-5 -270 0 -264 Q5 -270 11 -263 Q7 -257 0 -259 Q-7 -257 -11 -263 Z" fill="#ffffff" />
-        <ellipse cx="0" cy="-266" rx="3.5" ry="2.8" fill="#d88972" />
+    <!-- ================= ДЕД МОРОЗ: анимированная фигура из Ded_Moroz.svg ================= -->
+    <!-- вложенный svg даёт фигуре собственную систему координат 800x1120,
+         чтобы transform-origin в style-атрибутах оставался привязан к её точкам -->
+    <g id="moroz">
+      <g class="moroz-walk">
+        <g class="moroz-in">
+          <svg viewBox="0 0 800 1120" width="800" height="1120" overflow="visible" aria-hidden="true">
+          <g id="ded-moroz" stroke="#000000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <g id="boots">
+              <path id="boot-left" fill="#ba8c3a" d="M 175 990 C 145 1005, 138 1045, 165 1068 C 195 1090, 295 1090, 328 1065 C 350 1048, 348 1015, 325 1002 Z" />
+              <path id="boot-right" fill="#ba8c3a" d="M 488 1015 C 482 1048, 510 1066, 560 1068 C 618 1070, 695 1075, 720 1048 C 742 1024, 738 985, 705 972 C 675 960, 520 985, 488 1015 Z" />
+            </g>
+            <g id="arm-left" style="transform-origin: 275px 390px;">
+              <path id="sleeve-left" fill="#f71a00" d="M 278 365 C 245 345, 225 320, 210 300 L 135 412 C 165 452, 225 492, 285 505 Z" />
+              <path id="cuff-left" fill="#fff9bd" d="M 190 268 C 212 265, 232 280, 238 302 C 245 322, 230 342, 218 352 C 218 370, 205 388, 188 394 C 178 412, 162 424, 142 424 C 122 434, 98 426, 92 406 C 72 400, 68 380, 76 365 C 66 350, 72 328, 92 322 Z" />
+              <g id="mitten-left" style="transform-origin: 135px 325px;">
+                <path fill="#f71a00" d="M 92 345 C 52 332, 28 295, 20 255 C 14 228, 28 216, 48 222 C 74 230, 92 246, 118 242 C 142 238, 152 216, 168 210 C 184 204, 198 214, 194 236 C 190 264, 178 308, 150 332 C 132 346, 110 350, 92 345 Z" />
+                <path fill="none" stroke-width="6.5" d="M 54 272 C 78 286, 112 286, 138 272" />
+              </g>
+            </g>
+            <g id="coat">
+              <path id="coat-body" fill="#f71a00" d="M 275 365 C 280 420, 278 480, 285 520 C 265 620, 215 745, 160 835 C 280 945, 520 965, 665 880 C 662 765, 645 645, 608 550 C 618 485, 635 415, 615 350 C 570 325, 330 325, 275 365 Z" />
+              <path id="coat-seam" fill="none" stroke-width="5.5" d="M 498 505 C 498 530, 496 555, 496 575 M 498 830 C 498 875, 492 918, 482 950" />
+              <path id="coat-hem" fill="#fff9bd" d="M 162 812 C 140 810, 122 825, 122 848 C 102 868, 96 898, 108 920 C 120 940, 136 942, 138 958 C 140 978, 162 994, 192 992 C 218 1008, 255 1018, 290 1012 C 325 1024, 362 1032, 395 1042 C 425 1052, 455 1030, 480 1038 C 512 1048, 550 1030, 578 1012 C 610 1012, 648 998, 665 975 C 686 968, 700 942, 692 915 C 690 885, 680 865, 662 860 C 665 875, 665 882, 665 882 C 520 968, 275 948, 158 838 C 160 828, 162 818, 162 812 Z" />
+            </g>
+            <g id="belt">
+              <path id="belt-end-left" fill="#00a8ff" d="M 440 618 C 405 685, 360 765, 318 820 C 350 842, 395 855, 445 852 C 465 800, 485 725, 498 660 Z" />
+              <path id="belt-tip-left" fill="#4f5cc4" stroke-width="5" d="M 358 762 C 390 778, 430 782, 468 776 L 445 850 C 395 854, 352 840, 320 818 Z" />
+              <path fill="none" stroke-width="9" d="M 440 618 C 405 685, 360 765, 318 820 C 350 842, 395 855, 445 852 C 465 800, 485 725, 498 660 Z" />
+              <path id="belt-wrap" fill="#00a8ff" d="M 278 552 C 258 575, 258 615, 282 632 C 358 665, 535 662, 608 628 C 628 612, 628 565, 605 548 C 535 588, 355 592, 278 552 Z" />
+              <path id="belt-end-right" fill="#00a8ff" d="M 438 585 C 468 572, 505 572, 522 595 C 552 638, 558 745, 552 828 C 512 842, 465 838, 432 820 C 462 758, 478 668, 458 618 C 452 602, 442 592, 438 585 Z" />
+              <path id="belt-tip-right" fill="#4f5cc4" stroke-width="5" d="M 458 760 C 490 772, 525 774, 554 766 L 552 826 C 512 840, 466 836, 434 818 Z" />
+              <path fill="none" stroke-width="9" d="M 438 585 C 468 572, 505 572, 522 595 C 552 638, 558 745, 552 828 C 512 842, 465 838, 432 820 C 462 758, 478 668, 458 618 C 452 602, 442 592, 438 585 Z" />
+            </g>
+            <g id="arm-right" style="transform-origin: 615px 385px;">
+              <path id="sleeve-right" fill="#f71a00" d="M 615 352 C 645 385, 665 440, 678 495 L 624 575 C 602 560, 588 530, 582 485 Z" />
+              <path id="cuff-right" fill="#fff9bd" d="M 678 402 C 655 402, 638 422, 640 448 C 622 465, 618 495, 632 518 C 628 542, 638 570, 658 582 C 678 594, 708 590, 728 572 C 752 570, 768 548, 762 522 C 778 505, 782 475, 768 455 Z" />
+              <g id="staff" style="transform-origin: 720px 500px;">
+                <path id="staff-shaft" fill="url(#staff-grad)" d="M 718 292 L 736 294 L 696 1072 C 695 1090, 672 1090, 673 1072 Z" />
+                <ellipse id="staff-collar" fill="url(#staff-grad)" cx="727" cy="282" rx="20" ry="15" />
+                <path id="staff-orb" fill="url(#staff-grad)" d="M 714 270 C 696 258, 692 232, 710 214 C 724 202, 748 206, 758 224 C 768 242, 758 264, 740 272 Z" />
+                <path id="staff-finial" fill="url(#staff-grad)" d="M 712 212 C 692 198, 690 172, 705 148 C 720 124, 734 86, 738 48 C 742 86, 752 124, 764 148 C 776 174, 768 202, 746 214 Z" />
+                <g id="staff-star" stroke-width="4.5" style="transform-origin: 738px 34px;">
+                  <line x1="738" y1="14" x2="738" y2="54" />
+                  <line x1="721" y1="24" x2="755" y2="44" />
+                  <line x1="755" y1="24" x2="721" y2="44" />
+                </g>
+              </g>
+              <g id="mitten-right">
+                <path fill="#f71a00" d="M 702 414 C 728 398, 765 404, 765 432 C 765 462, 754 495, 746 518 C 736 538, 708 538, 696 520 C 688 505, 690 432, 702 414 Z" />
+                <path fill="#f71a00" d="M 702 414 C 680 422, 668 455, 672 488 C 675 512, 692 526, 708 522 C 698 498, 698 442, 702 414 Z" />
+              </g>
+            </g>
+            <g id="head" style="transform-origin: 465px 310px;">
+              <g id="hair">
+                <path id="hair-left" fill="url(#hair-left-grad)" d="M 318 258 C 302 292, 285 312, 265 322 C 282 348, 315 358, 355 355 L 365 268 Z" />
+                <path id="hair-right" fill="url(#hair-right-grad)" d="M 578 212 C 612 224, 640 258, 636 286 C 632 308, 616 322, 602 328 L 568 250 Z" />
+              </g>
+              <path id="beard" fill="url(#beard-grad)" d="M 342 285 C 335 335, 336 392, 355 432 C 362 448, 382 444, 392 465 C 405 478, 435 480, 455 496 C 472 510, 495 512, 515 494 C 535 478, 548 475, 560 456 C 572 468, 585 452, 592 435 C 612 392, 615 322, 598 272 C 588 248, 570 232, 550 228 L 368 255 Z" />
+              <path id="face" fill="url(#face-grad)" d="M 382 225 C 378 265, 388 300, 415 312 C 448 326, 515 315, 545 288 C 562 272, 562 232, 545 204 C 515 190, 415 195, 382 225 Z" />
+              <ellipse cx="412" cy="272" rx="28" ry="18" fill="url(#cheek-grad)" stroke="none" />
+              <ellipse cx="534" cy="252" rx="26" ry="17" fill="url(#cheek-grad)" stroke="none" />
+              <g id="mouth" transform="translate(-6,-14)">
+                <path fill="#f22400" stroke-width="5.5" d="m 468,298 c 10,24 36,24 42,-2 z" />
+              </g>
+              <g id="eyes" transform="translate(-0.99118852)">
+                <g id="eye-left" transform="rotate(-15.72985,405.04919,196.98737)">
+                  <path fill="#ffffff" stroke-width="5" d="m 405,248 c 9,-15 31,-13 35,3 -12,0 -25,0 -35,-3 z" />
+                  <circle cx="424" cy="245" r="7.5" fill="#000000" stroke="none" />
+                  <circle cx="421" cy="242" r="2.5" fill="#ffffff" stroke="none" />
+                </g>
+                <g id="eye-right" transform="rotate(-17.787336,503.7406,242.60295)">
+                  <path fill="#ffffff" stroke-width="5" d="m 500,229 c 12,-14 32,-11 34,6 -12,0 -24,-2 -34,-6 z" />
+                  <circle cx="517" cy="227" r="7.5" fill="#000000" stroke="none" />
+                  <circle cx="514" cy="224" r="2.5" fill="#ffffff" stroke="none" />
+                </g>
+              </g>
+              <path id="nose" fill="url(#nose-grad)" stroke-width="6.5" d="m 453.53968,250 c -8,14 4,26 24,24 20,-2 30,-16 22,-30 -6,-10 -22,-12 -32,-6" />
+              <g id="mustache">
+                <path fill="#ffffff" stroke-width="6.5" d="M 476 268 C 455 262, 428 272, 412 288 C 398 302, 385 292, 392 308 C 402 326, 438 326, 462 308 C 472 300, 480 292, 484 282 C 492 290, 504 295, 518 294 C 544 292, 560 274, 554 258 C 548 248, 532 256, 520 258 C 506 260, 496 254, 476 268 Z" />
+              </g>
+              <g id="eyebrows" transform="translate(4.9559425)">
+                <path fill="#ffffff" stroke-width="6" d="m 392,224 c -2,-12 23,-23 40,-19 10,2 12,14 0,20 -14,6 -38,7 -40,-1 z" />
+                <path fill="#ffffff" stroke-width="6" d="m 488,204 c 0,-12 24,-19 38,-13 8,4 6,16 -8,18 -14,2 -30,3 -30,-5 z" />
+              </g>
+              <g id="hat" transform="translate(7.008761,-4.2052566)">
+                <path id="hat-top" fill="#f71a00" d="m 304,180 c 0,-78 64,-126 134,-126 48,0 84,22 98,54 l -216,77 z" />
+                <path id="hat-brim" fill="#fff9bd" d="m 316,265 c -20,5 -36,-20 -26,-43 -12,-20 -4,-44 16,-50 2,-24 24,-36 46,-30 13,-24 40,-32 63,-24 20,-20 53,-22 73,-6 24,-12 56,-10 72,12 18,10 24,32 18,48 16,13 16,38 0,46 -23,-14 -48,-20 -83,-20 -50,0 -105,16 -140,44 -13,12 -27,20 -39,23 z" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        </g>
       </g>
     </g>
 
