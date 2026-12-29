@@ -1,0 +1,253 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg1: #050816;
+  --bg2: #1c2a5e;
+  --gold: #ffd76a;
+  --card: rgba(255, 255, 255, 0.08);
+  --ink: #fff;
+  --muted: #cdd6ff;
+  --good: #2ecc71;
+  --bad: #e74c3c;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2) 70%, var(--bg1));
+  color: var(--ink);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#app {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  animation: rise 0.45s ease;
+}
+
+.card h1 {
+  font-size: clamp(1.3rem, 6vw, 1.8rem);
+  margin-bottom: 0.75rem;
+}
+
+.card h1 .gold { color: var(--gold); }
+
+.card p {
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
+}
+
+.card .emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.card .detail {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: 1rem;
+  word-break: break-all;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.qimg {
+  width: 100%;
+  margin: 0 0 1rem;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- прогресс ---------- */
+.progress {
+  width: 100%;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.progress .label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.progress .track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.progress .fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), #ff9d5c);
+  transition: width 0.35s ease;
+}
+
+/* ---------- ответы ---------- */
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.answer {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.answer:hover:not(:disabled) {
+  background: rgba(255, 215, 106, 0.18);
+  border-color: var(--gold);
+}
+
+.answer:active:not(:disabled) { transform: scale(0.97); }
+
+.answer:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.answer.correct {
+  background: rgba(46, 204, 113, 0.25);
+  border-color: var(--good);
+  box-shadow: 0 0 18px rgba(46, 204, 113, 0.45);
+}
+
+.answer.wrong {
+  background: rgba(231, 76, 60, 0.22);
+  border-color: var(--bad);
+}
+
+/* ---------- кнопки ---------- */
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  margin-top: 1rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--gold);
+  color: #3a2b00;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 24px rgba(255, 215, 106, 0.35);
+}
+
+.btn:hover { box-shadow: 0 4px 32px rgba(255, 215, 106, 0.55); }
+.btn:active { transform: scale(0.96); }
+
+.score {
+  display: inline-block;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+#foot {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  color: var(--muted);
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+@keyframes rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Приятный переход к следующему вопросу (Q3): вход справа, выход влево. */
+@keyframes slide-in {
+  from { transform: translateX(48px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-out {
+  to { transform: translateX(-48px); opacity: 0; }
+}
+
+.card.enter { animation: slide-in 0.35s ease; }
+.card.exit { animation: slide-out 0.25s ease forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card.enter, .card.exit { animation: none; }
+  .progress .fill { transition: none; }
+}
+
+@media (min-width: 700px) {
+  #app { max-width: 640px; }
+  .card { padding: 2.5rem 2rem; }
+}
+
+@media (max-width: 360px) {
+  #app { padding: 2rem 0.75rem 1.5rem; }
+  .card { padding: 1.5rem 1rem; border-radius: 16px; }
+  .answer { font-size: 0.95rem; }
+}
